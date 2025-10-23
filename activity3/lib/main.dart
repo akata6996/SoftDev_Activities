@@ -10,75 +10,68 @@ class Activity3App extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Activity 3 - Buttons and User Interaction',
-      home: const ButtonInteractionPage(),
+      title: 'Activity 3 - Image and Icons',
       debugShowCheckedModeBanner: false,
+      home: const ImageIconPage(),
     );
   }
 }
 
-class ButtonInteractionPage extends StatefulWidget {
-  const ButtonInteractionPage({super.key});
-
-  @override
-  State<ButtonInteractionPage> createState() => _ButtonInteractionPageState();
-}
-
-class _ButtonInteractionPageState extends State<ButtonInteractionPage> {
-  String _displayText = 'Press a button below 👇';
-
-  void _onElevatedPressed() {
-    setState(() {
-      _displayText = 'You pressed the ElevatedButton!';
-    });
-  }
-
-  void _onTextButtonPressed() {
-    setState(() {
-      _displayText = 'You pressed the TextButton!';
-    });
-  }
+class ImageIconPage extends StatelessWidget {
+  const ImageIconPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Activity 3: Buttons & Interaction'),
+        title: const Text('Activity 4: Image and Icons'),
         centerTitle: true,
       ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
-              _displayText,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
+            // Local Image
+            const Text(
+              'Local Image',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
-            const SizedBox(height: 40),
-
-            // ElevatedButton
-            ElevatedButton(
-              onPressed: _onElevatedPressed,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.blue,
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-              ),
-              child: const Text(
-                'Elevated Button',
-                style: TextStyle(color: Colors.white, fontSize: 16),
-              ),
+            const SizedBox(height: 10),
+            Image.asset(
+              'assets/flutter_logo.png', // 👈 make sure this file exists
+              width: 120,
+              height: 120,
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: 30),
 
-            // TextButton
-            TextButton(
-              onPressed: _onTextButtonPressed,
-              child: const Text(
-                'Text Button',
-                style: TextStyle(fontSize: 16, color: Colors.purple),
-              ),
+            // Network Image
+            const Text(
+              'Network Image',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 10),
+            Image.network(
+              'https://upload.wikimedia.org/wikipedia/commons/1/17/Google-flutter-logo.png',
+              width: 120,
+              height: 120,
+            ),
+
+            const SizedBox(height: 30),
+
+            // Row with Icons
+            const Text(
+              'Icons Example',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: const [
+                Icon(Icons.favorite, color: Colors.red, size: 40),
+                SizedBox(width: 20),
+                Icon(Icons.star, color: Colors.amber, size: 40),
+              ],
             ),
           ],
         ),

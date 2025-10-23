@@ -31,7 +31,6 @@ class BasicWidgetsPage extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Text widget for your name
             const Text(
               'Kurt Waldhime T. Arellano',
               style: TextStyle(
@@ -42,9 +41,9 @@ class BasicWidgetsPage extends StatelessWidget {
 
             const SizedBox(height: 10),
 
-            // Text widget for your quote
+
             const Text(
-              '"Success is the result of preparation and hard work."',
+              '" wemmbu my idol"',
               style: TextStyle(
                 fontSize: 16,
                 fontStyle: FontStyle.italic,
